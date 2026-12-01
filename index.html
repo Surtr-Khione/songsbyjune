@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Songs by June | A custom birthday song about them, in their hands by tonight</title>
-<meta name="description" content="June turns your stories, memories, and inside jokes into a real custom birthday song. Delivered in hours, not weeks. From $39.">
+<title>Songs by June | A custom birthday song about them, delivered within 48 hours</title>
+<meta name="description" content="June turns your stories, memories, and inside jokes into a real custom birthday song with their name in it. $49, delivered within 48 hours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Karla:wght@400;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="assets/track.js"></script>
 <style>
   .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding: 46px 0 70px; }
   .hero h1 { font-size: 52px; margin-bottom: 18px; }
@@ -33,13 +34,10 @@
   .phone .screen { background: #4a3626; border-radius: 16px; padding: 22px 16px; text-align: center; }
   .phone .screen .rec { color: #ff6b5e; font-size: 12px; font-weight: 800; letter-spacing: .1em; }
   .phone .screen .face { font-size: 56px; margin: 14px 0; }
-  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+  .offer { max-width: 540px; }
   .tier { position: relative; display: flex; flex-direction: column; }
-  .tier.popular { border: 2px solid var(--terra); }
-  .tier .flag { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--terra);
-    color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .08em; padding: 4px 14px; border-radius: 20px; }
   .tier h3 { font-size: 22px; }
-  .tier .price { font-family: 'Fraunces', serif; font-size: 40px; margin: 8px 0 2px; }
+  .tier .price { font-family: 'Fraunces', serif; font-size: 48px; margin: 8px 0 2px; }
   .tier .when { font-size: 13px; font-weight: 800; color: var(--terra-deep); margin-bottom: 14px; }
   .tier ul { list-style: none; margin: 0 0 22px; flex: 1; }
   .tier li { font-size: 15px; color: var(--ink-soft); padding: 6px 0 6px 26px; position: relative; }
@@ -61,14 +59,13 @@
   #order .close { position: absolute; top: 14px; right: 18px; background: none; border: none; font-size: 26px; cursor: pointer; color: var(--ink-soft); }
   .step { display: none; } .step.on { display: block; }
   .stepnav { display: flex; justify-content: space-between; margin-top: 26px; }
-  .tier-pick { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; cursor: pointer; background: #fff; display: flex; justify-content: space-between; align-items: center; }
-  .tier-pick.on { border-color: var(--terra); background: rgba(196,100,74,.06); }
-  .tier-pick b { font-size: 16px; } .tier-pick span { font-size: 13px; color: var(--ink-soft); display: block; }
-  .tier-pick .p { font-family: 'Fraunces', serif; font-size: 22px; }
+  .order-sum { border: 1.5px solid var(--terra); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; background: rgba(196,100,74,.06); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .order-sum b { font-size: 16px; } .order-sum span { font-size: 13px; color: var(--ink-soft); display: block; }
+  .order-sum .p { font-family: 'Fraunces', serif; font-size: 22px; }
   @media (max-width: 820px) {
     .hero, .reaction .grid, .june { grid-template-columns: 1fr; }
     .hero h1 { font-size: 38px; }
-    .steps, .tiers { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
     .portrait { max-width: 340px; margin: 0 auto; }
   }
 </style>
@@ -87,18 +84,18 @@
 
   <header class="hero">
     <div>
-      <span class="eyebrow">Custom birthday songs, written from your story</span>
-      <h1>A song about <em>them</em>.<br>In their hands <em>by tonight</em>.</h1>
-      <p class="lead">Tell June the story. The nickname only their dad uses. The road trip that went sideways. She turns it into a real song they will play for the rest of their life.</p>
-      <a href="#" class="btn big open-order">Start their song · from $39</a>
+      <span class="eyebrow" id="hero-eyebrow">Custom birthday songs, written from your story</span>
+      <h1 id="hero-h1">A song about <em>them</em>.<br>In their hands <em>in two days</em>.</h1>
+      <p class="lead" id="hero-lead">Tell June the story. The nickname only their dad uses. The road trip that went sideways. She turns it into a real song they will play for the rest of their life.</p>
+      <a href="#" class="btn big open-order">Start their song · $49</a>
       <div class="chips">
-        <span class="chip">🕐 Delivered in hours, not weeks</span>
+        <span class="chip" id="hero-chip1">🕐 Delivered within 48 hours</span>
         <span class="chip">💌 You hear it before they do</span>
         <span class="chip">😭 The Happy Tears Guarantee</span>
       </div>
       <div style="margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px;max-width:480px">
         <div style="font-weight:800;font-size:14px;margin-bottom:2px">🎧 Hear a sample</div>
-        <div class="hint" style="margin:0 0 8px">"Maria's Song (Sixty Looks Good on You)" · written for a 60th birthday</div>
+        <div class="hint" style="margin:0 0 8px">Demo song: "Maria's Song (Sixty Looks Good on You)" · written for a 60th birthday</div>
         <audio controls preload="none" style="width:100%" src="assets/sample.mp3"></audio>
       </div>
     </div>
@@ -123,7 +120,7 @@
         <div class="rec">● REC</div>
         <div class="face">🥹</div>
         <div class="hand" style="font-size:22px">"Wait... is this song about ME?"</div>
-        <p style="font-size:12px;opacity:.7;margin-top:10px">Maria's reaction · 0:42</p>
+        <p style="font-size:12px;opacity:.7;margin-top:10px">Illustration · what a reaction looks like</p>
       </div>
     </div>
   </div>
@@ -135,7 +132,7 @@
     <h2 class="sec-title">Three steps. About two minutes of your time.</h2>
     <div class="steps">
       <div class="card"><b class="num">1.</b><h3>Tell June the story</h3><p>Who they are to you, what you love about them, the details and inside jokes that make them them. Two minutes, a few questions.</p></div>
-      <div class="card"><b class="num">2.</b><h3>June writes their song</h3><p>Your words become lyrics, the lyrics become a full studio-quality song in the style you pick. June listens to every second before it ships.</p></div>
+      <div class="card"><b class="num">2.</b><h3>June writes their song</h3><p>Your words become lyrics, the lyrics become a full studio-quality song in the style you pick. Before it ships, every song is checked against your story, right down to their name in the finished audio.</p></div>
       <div class="card"><b class="num">3.</b><h3>They play it. You watch.</h3><p>You get a private link to send on the big day. They press play, and if they choose, you get their reaction on video.</p></div>
     </div>
   </section>
@@ -143,45 +140,21 @@
   <section id="pricing">
     <span class="eyebrow">Pricing</span>
     <h2 class="sec-title">Less than flowers. Remembered forever.</h2>
-    <p class="sec-sub">Every song is fully custom, written from your story. No name-swap templates, ever.</p>
-    <div class="tiers">
+    <p class="sec-sub">One price, everything included. Every song is fully custom, written from your story. No name-swap templates, ever.</p>
+    <div class="offer">
       <div class="card tier">
-        <h3>The Song</h3>
-        <div class="price">$39</div>
-        <div class="when">Delivered within 24 hours</div>
+        <h3>Their song, start to finish</h3>
+        <div class="price">$49</div>
+        <div class="when">Delivered within 48 hours</div>
         <ul>
-          <li>Full custom song, 2 to 3 minutes</li>
-          <li>Written from your story and details</li>
-          <li>Your choice of style and mood</li>
-          <li>Private play page + MP3 download</li>
-          <li>Reaction video included</li>
+          <li>A full custom song, 2 to 3 minutes, with their name in it</li>
+          <li>Written from your story, in the style and mood you pick</li>
+          <li>Private play page to send on the big day, plus the MP3</li>
+          <li>Printable lyric sheet to frame or tuck in a card</li>
+          <li>Lyric video made for sharing</li>
+          <li>Their reaction on video, if they choose to record one</li>
         </ul>
-        <button class="btn ghost open-order" data-tier="classic">Choose The Song</button>
-      </div>
-      <div class="card tier popular">
-        <div class="flag">MOST LOVED</div>
-        <h3>The Keepsake</h3>
-        <div class="price">$69</div>
-        <div class="when">Delivered within 24 hours</div>
-        <ul>
-          <li>Everything in The Song</li>
-          <li>A second version in a different style</li>
-          <li>Printable hand-lettered lyric sheet</li>
-          <li>Lyric video they can share</li>
-        </ul>
-        <button class="btn open-order" data-tier="deluxe">Choose The Keepsake</button>
-      </div>
-      <div class="card tier">
-        <h3>The Tonight</h3>
-        <div class="price">$89</div>
-        <div class="when">Delivered in about 3 hours</div>
-        <ul>
-          <li>Everything in The Keepsake</li>
-          <li>Front of June's queue</li>
-          <li>For birthdays that are, um, today</li>
-          <li>Looks like you planned it for weeks</li>
-        </ul>
-        <button class="btn ghost open-order" data-tier="rush">Choose The Tonight</button>
+        <button class="btn open-order">Start their song</button>
       </div>
     </div>
   </section>
@@ -193,9 +166,8 @@
       </div>
       <div class="note">
         <p class="hand">Hi, I'm June.</p>
-        <p>I wrote my first birthday song for my grandma's 80th. I was broke, she had everything she needed, and a card felt like giving up. So I put the story of her kitchen, her bad driving, and her famous peach cobbler into three verses and a chorus.</p>
-        <p>She cried before the first chorus ended. Then she made me play it for every person who visited her for a year.</p>
-        <p>That is the whole secret. It is not the melody. It is hearing your own life sung back to you by someone who clearly listened. My job is to listen to your story and make sure every song that leaves my desk sounds like it could only be about one person on earth.</p>
+        <p>Songs by June started with one idea: the best gift is proof that someone listened. A card says you remembered. A song built from the kitchen, the bad driving, and the famous peach cobbler says you know them.</p>
+        <p>That is the whole secret. It is not the melody. It is hearing your own life sung back to you by someone who clearly listened. My job is to take your story and turn it into a song that could only be about one person on earth.</p>
         <p class="sig">June</p>
         <div style="border-top:1px solid var(--line);margin-top:20px;padding-top:18px">
           <div style="font-weight:800;font-size:14px">🎧 Another one from June's desk</div>
@@ -216,18 +188,18 @@
   <section id="faq">
     <span class="eyebrow">Questions</span>
     <h2 class="sec-title">Fair questions, honest answers.</h2>
-    <details><summary>How is this so fast? Custom song companies take weeks.</summary><p>June writes your lyrics herself from the story you share, then produces the track with modern studio tools instead of booking session musicians for every order. She listens to and approves every song before it ships. The speed comes from the tools. The heart comes from your story, and that part never gets automated.</p></details>
+    <details><summary>How is this so fast? Custom song companies take weeks.</summary><p>Your song is written from the story you share and produced with modern studio tools, instead of booking session musicians for every order. Before delivery, every song goes through quality checks: the lyrics are checked against your story, and their name is checked in the finished audio. The speed comes from the tools. The heart comes from your story.</p></details>
     <details><summary>Will it feel personal, or like a template with a name dropped in?</summary><p>There are no templates. Your song is written from your answers, so the lyrics carry your actual details: the nickname, the town, the story from that one summer. If the details you gave us are not in the song, that is a rewrite on us.</p></details>
     <details><summary>What if I have no idea what style to pick?</summary><p>Pick the artist or vibe they already love and June takes it from there. When in doubt, warm acoustic works for almost everyone over 40, and upbeat pop for almost everyone under it.</p></details>
-    <details><summary>How does the reaction video work? Is it sneaky?</summary><p>Not sneaky at all. When your person opens their song page, we ask them on screen if they would like to share their reaction with you while they listen. They can say no and just enjoy the song. If they say yes, they see themselves being recorded the whole time, review the video afterward, and choose to send it. Most people say yes. It is a lovely thing to give back.</p></details>
-    <details><summary>What do I actually get?</summary><p>A private page with their song that you can text or email on the big day, the MP3 to keep, the lyrics, and their reaction video if they record one. Keepsake orders also get a second version of the song, a printable lyric sheet, and a shareable lyric video.</p></details>
-    <details><summary>What if I need it TODAY?</summary><p>That is The Tonight tier. Order by early evening and June moves you to the front of the queue, about 3 hours door to door. Nobody will ever know you remembered this morning.</p></details>
+    <details><summary>How does the reaction video work? Is it sneaky?</summary><p>Not sneaky at all. When your person opens their song page, we ask them on screen if they would like to share their reaction with you while they listen. They can say no and just enjoy the song. If they say yes, they see themselves being recorded the whole time, review the video afterward, and choose to send it. It is a lovely thing to give back.</p></details>
+    <details><summary>What do I actually get?</summary><p>Everything, for $49: a private page with their song that you can text or email on the big day, the MP3 to keep, a printable lyric sheet, a lyric video you can share, and their reaction video if they record one. It all arrives within 48 hours.</p></details>
+    <details><summary>The birthday is this week. Is there still time?</summary><p>Yes, if you order today. Every song is delivered within 48 hours, so order at least two days before the big day and the private link is in your inbox in time to send.</p></details>
   </section>
 </div>
 
 <footer>
   <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px">
-    <div><span class="hand" style="font-size:22px">Songs by June</span><br>A song about them, in their hands by tonight.</div>
+    <div><span class="hand" style="font-size:22px">Songs by June</span><br>A song about them, in their hands in two days.</div>
     <div>
       <a href="mailto:june@songsbyjune.com">june@songsbyjune.com</a><br>
       <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a>
@@ -281,15 +253,12 @@
 
     <div class="step" data-step="3">
       <h2 style="font-size:26px">Almost there.</h2>
-      <label>Pick your package</label>
-      <div class="tier-pick" data-tier="classic"><div><b>The Song</b><span>Custom song + reaction video · within 24h</span></div><div class="p">$39</div></div>
-      <div class="tier-pick on" data-tier="deluxe"><div><b>The Keepsake ♥</b><span>+ second version, lyric sheet, lyric video</span></div><div class="p">$69</div></div>
-      <div class="tier-pick" data-tier="rush"><div><b>The Tonight</b><span>Everything, delivered in about 3 hours</span></div><div class="p">$89</div></div>
+      <div class="order-sum"><div><b>Their custom song</b><span>Song + MP3, lyric sheet, lyric video, reaction video · within 48 hours</span></div><div class="p">$49</div></div>
       <label>Your name</label>
       <input type="text" id="f-buyer">
       <label>Your email <span style="font-weight:400;color:var(--ink-soft)">(where the song and reaction land)</span></label>
       <input type="email" id="f-email">
-      <div id="referral-note" class="hint" style="display:none">🎁 $10 friend discount applied at checkout.</div>
+      <div id="referral-note" class="hint" style="display:none">🎁 Thanks for coming from a friend's link.</div>
       <div class="hint" style="margin-top:14px">Payment is handled securely by Stripe. You will get your private song page by email, and you hear the song before they do.</div>
     </div>
 
@@ -302,7 +271,9 @@
 
 <script>
 const API = 'https://bukgitgwwmzdjibekmzb.supabase.co/functions/v1';
-const state = { step: 0, tier: 'deluxe', relationship: '', genre: '', mood: '', referral: null };
+const state = { step: 0, tier: 'classic', relationship: '', genre: '', mood: '', referral: null };
+const PRICE = 49; // display only; bday-checkout owns the real price (one product, tier key 'classic')
+sbjTrack.event('ViewContent', { content_name: 'Custom birthday song', content_type: 'product', content_ids: ['classic'], value: PRICE, currency: 'USD' });
 
 const qs = new URLSearchParams(location.search);
 if (qs.get('code')) {
@@ -313,7 +284,6 @@ if (qs.get('code')) {
 const order = document.getElementById('order');
 document.querySelectorAll('.open-order').forEach(b => b.addEventListener('click', e => {
   e.preventDefault();
-  if (b.dataset.tier) setTier(b.dataset.tier);
   order.classList.add('open');
 }));
 order.querySelector('.close').addEventListener('click', () => order.classList.remove('open'));
@@ -328,12 +298,6 @@ function pillGroup(id, key) {
 pillGroup('f-relationship', 'relationship');
 pillGroup('f-genre', 'genre');
 pillGroup('f-mood', 'mood');
-
-function setTier(t) {
-  state.tier = t;
-  document.querySelectorAll('.tier-pick').forEach(x => x.classList.toggle('on', x.dataset.tier === t));
-}
-document.querySelectorAll('.tier-pick').forEach(x => x.addEventListener('click', () => setTier(x.dataset.tier)));
 
 const steps = document.querySelectorAll('.step');
 const dots = document.querySelectorAll('.progress span');
@@ -360,6 +324,8 @@ next.addEventListener('click', async () => {
 
   next.disabled = true;
   next.textContent = 'Opening secure checkout...';
+  const checkoutEventId = sbjTrack.newEventId('ic');
+  sbjTrack.event('InitiateCheckout', { value: PRICE, currency: 'USD', content_ids: [state.tier], content_type: 'product', num_items: 1 }, checkoutEventId);
   try {
     const r = await fetch(API + '/bday-checkout', {
       method: 'POST',
@@ -372,6 +338,7 @@ next.addEventListener('click', async () => {
         relationship: state.relationship,
         genre: state.genre,
         referral_code: state.referral,
+        tracking: sbjTrack.attribution({ initiate_checkout_event_id: checkoutEventId }),
         brief: {
           occasion: document.getElementById('f-occasion').value,
           love: document.getElementById('f-love').value,
@@ -390,6 +357,20 @@ next.addEventListener('click', async () => {
     next.textContent = 'Write their song →';
   }
 });
+</script>
+<script>
+// ?occasion=christmas landing variant (holiday ads). Same page, holiday framing.
+(function () {
+  if (new URLSearchParams(location.search).get('occasion') !== 'christmas') return;
+  var set = function (id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; };
+  document.title = 'Songs by June | A custom song about her, for Christmas';
+  set('hero-eyebrow', 'Custom Christmas songs, written from your story');
+  set('hero-h1', 'A song about <em>her</em>.<br>Under the tree <em>this Christmas</em>.');
+  set('hero-lead', 'For the mom, the grandma, or the best friend who says she does not need anything. Tell June the stories, the sayings, the kitchen. She turns them into a real song with her name in it. Every song comes with a printable lyric sheet to wrap.');
+  set('hero-chip1', '🎄 Order by Dec 20 for Christmas');
+  var occ = document.getElementById('f-occasion');
+  if (occ) occ.placeholder = 'Christmas gift for Mom, Grandma, my best friend...';
+})();
 </script>
 </body>
 </html>

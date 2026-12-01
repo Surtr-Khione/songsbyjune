@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Karla:wght@400;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
+<script src="../assets/track.js"></script>
 <style>
   main { max-width: 560px; margin: 0 auto; padding: 34px 18px 60px; }
   h1 { font-size: 30px; margin-bottom: 6px; }
@@ -92,6 +93,15 @@ async function init() {
 
   const first = o.recipient_name;
   if (isNew) {
+    // Browser copy of Purchase; the Stripe webhook sends the server copy with the same event_id (order id), Meta keeps one.
+    const sentKey = 'sbj_purchase_' + o.event_id;
+    let sent = null;
+    try { sent = localStorage.getItem(sentKey); } catch {}
+    // Stripe only redirects here after a completed payment (the webhook may land a moment later).
+    if (o.event_id && !sent && o.status !== 'refunded') {
+      sbjTrack.event('Purchase', { value: (o.amount_cents || 0) / 100, currency: (o.currency || 'usd').toUpperCase(), content_ids: [o.tier], content_type: 'product', num_items: 1 }, o.event_id);
+      try { localStorage.setItem(sentKey, '1'); } catch {}
+    }
     $('status-line').textContent = 'Order confirmed';
     $('title').textContent = `${first}'s song is in motion. 🎉`;
     $('subtitle').textContent = `June is reading your story now. We will email you at every step, and you will hear the song before ${first} does.`;
